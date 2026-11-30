@@ -1,5 +1,138 @@
 # MAESTRO COREDEVS MEETING - Notes
 
+
+
+## 2026-11-23
+
+### News
+
+ - [name=Pierre-Guillaume] Premier STC MAESTRO vendredi dernier. 
+
+### Technical discussions
+
+#### stack-of-tasks/pinocchio
+
+ - Items to discuss:
+   - [#2980 RobotWrapper.buildReducedRobot fails when the robot has no visual/collision model](https://github.com/stack-of-tasks/pinocchio/issues/2980) by @sohailshk
+       - Loaded models optionnals
+   - computeGeneralizedGravityDerivatives give wrong values Universal, SphericalXYZ, Ellipsoid joints. #2967 https://github.com/stack-of-tasks/pinocchio/issues/2967
+
+#### simple-robotics/aligator
+
+ - Items to discuss:
+   - [#423 [Bug]: uninitialised nu in FiniteDifferenceHelper](https://github.com/Simple-Robotics/aligator/issues/423) by @Takishima
+       - side-effects in nix package when trying to use pinocchio without coal
+
+#### simple-robotics/proxsuite
+
+ - Items to discuss:
+   - [#505 [Bug]: Dense primal-infeasibility check uses the wrong sign for lower bounds](https://github.com/Simple-Robotics/proxsuite/issues/505) by @TANG617
+       - Quick check by Lucas, infeasibility check bug due to sign error
+
+### PR to review
+
+#### COAL-LIBRARY/COAL
+
+- [#794 Refactor CMake with JRL CMake Modules v2](https://github.com/coal-library/coal/pull/794) by @ahoarau
+   - Created 346 days ago, updated 12 days ago, no status
+   - Standby
+- [#822 Add GEOM_CUSTOM node type for user-defined shapes](https://github.com/coal-library/coal/pull/822) by @rjoomen
+   - Created 244 days ago, updated 16 days ago, no status
+   - No answer from contributor, Joris to take over when time allows
+- [#858 Improve the performances of BVH-BVH collision detection](https://github.com/coal-library/coal/pull/858) by @lmontaut
+   - Created 193 days ago, updated 17 days ago, no status
+   - No update from Louis, Joris to take over when time allows
+- [#879 Fix hfield transform](https://github.com/coal-library/coal/pull/879) by @conlain-k
+   - Created 123 days ago, updated 37 days ago, no status
+   - No answer from contributor, Joris to take over when time allows
+- [#886 Replace undefined pointer arithmetic in octree b1/b2 with a node handle](https://github.com/coal-library/coal/pull/886) by @rjoomen
+   - Created 89 days ago, updated 6 days ago, no status
+   - Joris and Louis have checked, impact external lib, need more checks
+- [#919 Add DistanceRequest::distance_upper_bound for mesh-shape distance](https://github.com/coal-library/coal/pull/919) by @jf---
+   - Created 11 days ago, updated 10 days ago, no status
+   - Pushing external changes in Coal
+- [#920 Add per-thread leaf and box test counters for mesh-shape traversal](https://github.com/coal-library/coal/pull/920) by @jf---
+   - Created 11 days ago, updated 10 days ago, no status
+   - Adding timer for tracing - use Tracy instead
+   - put aside due to STC, need more analysis to check if valid
+- [#921 Add an optional bounding-volume test on leaf pairs](https://github.com/coal-library/coal/pull/921) by @jf---
+   - Created 11 days ago, updated 10 days ago, no status
+   - put aside due to STC, need more analysis to check if valid
+- [#925 Benchmark refactoring](https://github.com/coal-library/coal/pull/925) by @jorisv
+   - Created 10 days ago, updated 3 days ago, no status
+   - Requires jrl-v2 first, not a priority
+
+#### STACK-OF-TASKS/EIGENPY
+
+- [#612 Refactor CMake with JRL CMake Modules v2](https://github.com/stack-of-tasks/eigenpy/pull/612) by @ahoarau
+   - Created 346 days ago, updated 2 days ago, no status
+   - Complete the PR taday (v3.x du to Boost change) and then release of v4 later this week (v2)
+   - Move to nanoeigenpy afterwards
+
+#### STACK-OF-TASKS/PINOCCHIO
+
+- [#2421 Passivity-based RNEA Algorithms](https://github.com/stack-of-tasks/pinocchio/pull/2421) by @Cfather
+   - Created 796 days ago, updated 445 days ago, status to review
+   - No change
+- [#2891 Topic/aba second order derivatives](https://github.com/stack-of-tasks/pinocchio/pull/2891) by @shubhamsingh91
+   - Created 187 days ago, updated 72 days ago, no status
+   - No update, cannot work on the branch
+- [#2923 Port towards jrl-v2](https://github.com/stack-of-tasks/pinocchio/pull/2923) by @j-matheron
+   - Created 136 days ago, updated 54 days ago, no status
+   - Paused, waiting for coal and nanoeigenpy
+- [#2956 Adding an ellipsoid constraint to the constraint collection](https://github.com/stack-of-tasks/pinocchio/pull/2956) by @Ipuch
+   - Created 59 days ago, updated 2 days ago, no status
+   - First review, positive, small refactoring required and unit test to check
+   - Yann to check
+- [#2981 Fix RobotWrapper.buildReducedRobot](https://github.com/stack-of-tasks/pinocchio/pull/2981) by @jorisv
+   - Created 3 days ago, updated 2 days ago, no status
+
+#### SIMPLE-ROBOTICS/ALIGATOR
+
+- [#422 autodiff: Initialize nu in finite_difference_impl](https://github.com/Simple-Robotics/aligator/pull/422) by @Takishima
+   - Created 1 days ago, updated 1 days ago, no status
+   - Joris to check
+
+#### SIMPLE-ROBOTICS/NANOEIGENPY
+
+- [#40 Refactor CMake with JRL CMake Modules v2 (v2)](https://github.com/Simple-Robotics/nanoeigenpy/pull/40) by @ahoarau
+   - Created 321 days ago, updated 18 days ago, no status
+   - Guilhem to check
+   - Check Python 3.15, python.cmake
+
+### PR merged within the week
+
+#### STACK-OF-TASKS/EIGENPY
+
+- [#674 bump jrl cmake module to latest release](https://github.com/stack-of-tasks/eigenpy/pull/674) by @v4hn
+   - Created 14 days ago, merged 6 days ago
+
+- [#673 provide std::array:clear for container expose](https://github.com/stack-of-tasks/eigenpy/pull/673) by @v4hn
+   - Created 14 days ago, merged 6 days ago
+
+- [#675 Fix Boost.Python 1.92 issue with vector data_type that doesn't implement `operator==`](https://github.com/stack-of-tasks/eigenpy/pull/675) by @jorisv
+   - Created 4 days ago, merged 3 days ago
+   - Issue raised in Pinocchio, minimal change (not improving with newfeatures of 1.92 since Boost.Python will be dropped) 
+
+- [#676 Remove pixi-build-cmake version constraint](https://github.com/stack-of-tasks/eigenpy/pull/676) by @jorisv
+   - Created 3 days ago, merged 3 days ago
+
+#### SIMPLE-ROBOTICS/PROXSUITE
+
+- [#499 Use paths-filter to skip CI for unrelated changes](https://github.com/Simple-Robotics/proxsuite/pull/499) by @j-matheron
+   - Created 13 days ago, merged 6 days ago
+
+- [#504 CMake: workaround ubuntu 22.04 cereal, fix #503](https://github.com/Simple-Robotics/proxsuite/pull/504) by @nim65s
+   - Created 5 days ago, merged 2 days ago
+   - Fix due to misplaced file location / cereal
+   - Prepare a new release (waiting for other fixes by Lucas)
+   - Bug in consummers - Not a priority to check beforehand
+
+#### SIMPLE-ROBOTICS/LOIK
+
+- [#54 Update pixi lockfile](https://github.com/Simple-Robotics/LoIK/pull/54) by @update-pixi-lockfile[bot]
+   - Created 21 days ago, merged 6 days ago
+
 ## 2026-11-16
 
 ### News
