@@ -2,6 +2,143 @@
 
 
 
+## 2026-11-30
+
+### News
+
+ - [name=Guilhem] : :mega: OPEN :tada: :champagne: 
+ - [name=Joris] : Release de Proxsuite 0.8.4 :sweat_smile: 
+
+### Technical discussions
+
+ - [name=Guilhem] : je ne serai pas là, mais il faudra qu’on reparle un jour de comment on défini les contraintes sur les versions des dépendances en CMake. Utiliser l’argument de `find_package()` nous a plusieurs fois posé problème, eg. https://github.com/coal-library/coal/issues/928. Ça vient du fait que c’est l’export cmake qui est censé déclarer une politique de compatibilité, mais que personne ne le fait et que la version par défaut est trop conservatrice, et donc on a souvent des trucs qui explosent lors de montées en version majeure sans raisons valables. Une solution simple serait de faire un `find_package()` sans l’argument, et de rajouter des assert après si on en a besoin.
+     - agree with that. this should be managed by the package manager to be consistent.
+     - do this with jrl-v2
+
+#### coal-library/coal
+
+ - Items to discuss:
+
+   - [#928 octomap v2 support](https://github.com/coal-library/coal/issues/928) by @nim65s
+#### stack-of-tasks/pinocchio
+
+ - Items to discuss:
+
+   - [#2983 Numerical instability in Jexp6 and Jlog6 for small rotation angles](https://github.com/stack-of-tasks/pinocchio/issues/2983) by @sohailshk
+       - Taylor expansion
+       - Ongoing work by Yann, PR to do
+       - Interest on SOFA side
+
+### PR to review
+
+#### COAL-LIBRARY/COAL
+
+- [#794 Refactor CMake with JRL CMake Modules v2](https://github.com/coal-library/coal/pull/794) by @ahoarau
+   - Created 353 days ago, updated 19 days ago, no status
+   - Right after nanoeigenpy
+- [#822 Add GEOM_CUSTOM node type for user-defined shapes](https://github.com/coal-library/coal/pull/822) by @rjoomen
+   - Created 251 days ago, updated 23 days ago, no status
+   - Later
+- [#858 Improve the performances of BVH-BVH collision detection](https://github.com/coal-library/coal/pull/858) by @lmontaut
+   - Created 200 days ago, updated 24 days ago, no status
+   - Joris to do later (backlog)
+- [#879 Fix hfield transform](https://github.com/coal-library/coal/pull/879) by @conlain-k
+   - Created 130 days ago, updated 44 days ago, no status
+   - No feedback from the contributor
+- [#886 Replace undefined pointer arithmetic in octree b1/b2 with a node handle](https://github.com/coal-library/coal/pull/886) by @rjoomen
+   - Created 96 days ago, updated 13 days ago, no status
+   - Contributor pinged. Waiting for feedback.
+- [#919 Add DistanceRequest::distance_upper_bound for mesh-shape distance](https://github.com/coal-library/coal/pull/919) by @jf---
+   - Created 18 days ago, updated 2 days ago, no status
+   - Joris to check the answers
+- [#920 Add per-thread leaf and box test counters for mesh-shape traversal](https://github.com/coal-library/coal/pull/920) by @jf---
+   - Created 18 days ago, updated 2 days ago, no status
+   - Accepted, stats in Coal per thread. FALSE by default.
+   - Issue with CI (github image?)
+   - Joris to fix and merge
+- [#921 Add an optional bounding-volume test on leaf pairs](https://github.com/coal-library/coal/pull/921) by @jf---
+   - Created 18 days ago, updated 2 days ago, no status
+   - Improvment from book (leaf, bounding volumes). Deactivated by default (old PR). 
+   - Added back, can be enabled/disabled.
+   - Joris to check, CI, merge.
+- [#925 Benchmark refactoring](https://github.com/coal-library/coal/pull/925) by @jorisv
+   - Created 17 days ago, updated 10 days ago, no status
+   - Based on jrl-v2. Wait for tits integration (few weeks)
+
+
+#### STACK-OF-TASKS/PINOCCHIO
+
+
+- [#2421 Passivity-based RNEA Algorithms](https://github.com/stack-of-tasks/pinocchio/pull/2421) by @Cfather
+   - Created 803 days ago, updated 453 days ago, status to review
+- [#2891 Topic/aba second order derivatives](https://github.com/stack-of-tasks/pinocchio/pull/2891) by @shubhamsingh91
+   - Created 195 days ago, updated 1 days ago, no status
+   - AI-generated response. Not within guidelines.
+   -  Joris to check still. Merge if ok.
+- [#2923 Port towards jrl-v2](https://github.com/stack-of-tasks/pinocchio/pull/2923) by @j-matheron
+   - Created 143 days ago, updated 61 days ago, no status
+   - wait the merge of nano-eigenpy and coal
+- [#2956 Adding an ellipsoid constraint to the constraint collection](https://github.com/stack-of-tasks/pinocchio/pull/2956) by @Ipuch
+   - Created 66 days ago, updated 3 days ago, no status
+   - Jeanne discussed with Pierre.
+   - Yann need to check, maybe some issues. Need further investigation. Message to Pierre.
+- [#2985 feat: mimicable spline joint](https://github.com/stack-of-tasks/pinocchio/pull/2985) by @Ipuch
+   - Created 2 days ago, updated 1 days ago, no status
+   - Small patch on mimic. 1DoF joint
+   - Joris to check and discuss with PPuch.
+- [#2986 build(deps): bump cachix/install-nix-action from 31 to 32](https://github.com/stack-of-tasks/pinocchio/pull/2986) by @dependabot[bot]
+   - Created 5 hours ago, updated 5 hours ago, no status
+   - to merge
+
+#### SIMPLE-ROBOTICS/NANOEIGENPY
+
+
+- [#40 Refactor CMake with JRL CMake Modules v2 (v2)](https://github.com/Simple-Robotics/nanoeigenpy/pull/40) by @ahoarau
+   - Created 328 days ago, updated 6 days ago, no status
+   - Guilhem to review.
+
+### PR merged within the week
+
+#### COAL-LIBRARY/COAL
+
+- [#927 ci: Remove deprecated python version](https://github.com/coal-library/coal/pull/927) by @jorisv
+   - Created 2 days ago, merged 2 days ago
+   - Remove 3.8 and 3.9, still had CI error (Ubuntu only)
+   - Merged early by error
+   - Need to check/fix the CI error
+
+#### STACK-OF-TASKS/EIGENPY
+
+
+- [#612 Refactor CMake with JRL CMake Modules v2](https://github.com/stack-of-tasks/eigenpy/pull/612) by @ahoarau
+   - Created 353 days ago, merged 5 days ago
+- [#677 Test dockgen workflow on PR](https://github.com/stack-of-tasks/eigenpy/pull/677) by @jorisv
+   - Created 4 days ago, merged 4 days ago
+   - Add the check also on PR, smae workflow on all projects
+
+#### STACK-OF-TASKS/PINOCCHIO
+
+- [#2981 Fix RobotWrapper.buildReducedRobot](https://github.com/stack-of-tasks/pinocchio/pull/2981) by @jorisv
+   - Created 10 days ago, merged 6 days ago
+   - Samll patch, merged
+- [#2982 Add capsule geometry support to ViserVisualizer](https://github.com/stack-of-tasks/pinocchio/pull/2982) by @sea-bass
+   - Created 6 days ago, merged 5 days ago
+   - Capsule support in Viser. Similar to internal code.
+
+- [#2984 mjcf: Fix weld constraint parsing](https://github.com/stack-of-tasks/pinocchio/pull/2984) by @j-matheron
+   - Created 4 days ago, merged 3 days ago
+
+#### SIMPLE-ROBOTICS/ALIGATOR
+
+
+- [#422 autodiff: Initialize nu in finite_difference_impl](https://github.com/Simple-Robotics/aligator/pull/422) by @Takishima
+   - Created 9 days ago, merged 6 days ago
+   - Autodiff bug due to uninitialized variable
+- [#424 CMake: compatibility with eigenpy 4](https://github.com/Simple-Robotics/aligator/pull/424) by @nim65s
+   - Created 5 days ago, merged 5 days ago
+   - Fix eigenpy 3 and 4 support - FindPython()
+   - Added to migration guide
+
 ## 2026-11-23
 
 ### News
