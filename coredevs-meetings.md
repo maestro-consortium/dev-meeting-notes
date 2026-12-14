@@ -1,5 +1,197 @@
 # MAESTRO COREDEVS MEETING - Notes
 
+2026-12-07
+News
+
+    Joris Discussion following the visit of Grenoble SED / engineer on Siconos project. Simulation on GPU, GJK optimisation, …
+    Guilhem HPP conda/pip/ros. Yann was maintaining the packaging for conda. Not needed anymore. Removed CORBA, Qt dependencies. HPP 10 expected in december. Yann and Joris to discuss offline with Guilhem later.
+
+Technical discussions
+
+    Guilhem: actions lock https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles
+        Guilhem to do one POC, Jeanne and Joris will look and add this to their repos.
+    Joris: CMake et MinVersion
+        Better to add to jrl-cmalke-modules, Joris to do
+        ubsan (undefined behavior sanitizer) plugin to detect such behavior. Joris to investigate.
+
+stack-of-tasks/pinocchio
+
+    Items to discuss:
+        #2992 Generated ABA and CRBA (CppADCodeGen) are 20–35% faster with Convention::LOCAL by @Mathieu-Geisert
+            Joris will take a look at this
+        #2991 [Bug]: Custom JointCollection without a mimic joint no longer compiles (boost::get< JointModelMimicTpl> static assertion) by @Mathieu-Geisert
+            default collection was not testing this configuration. Joris to reproduce and check
+        #2990 [Bug]: aba() with Convention::LOCAL computes data.a from a stale data.oMi by @Mathieu-Geisert
+            Old bug since Pinocchio 2. Fix to do. Compute OMi in LOCAL
+        #2987 removeGeometryObject leaves collisionPairMapping stale by @MaximilienNaveau
+            Solved in devel. Either wait for the next release (hopefully Christmas) or use the temp fix for now. Answer to Max
+
+simple-robotics/proxsuite
+
+    Items to discuss:
+        #511 [Bug]: PrimalLDLT linear solve does not satisfy the full KKT system by @TANG617
+            PrimalLDLT (Schur complement) seems to include a bug raised by the author
+
+PR to review
+COAL-LIBRARY/COAL
+
+    #794 Refactor CMake with JRL CMake Modules v2 by @ahoarau
+        Created 360 days ago, updated 26 days ago, no status
+
+    #822 Add GEOM_CUSTOM node type for user-defined shapes by @rjoomen
+        Created 258 days ago, updated 4 days ago, no status
+        Ask to finish the work on our side, no answear
+
+    #858 Improve the performances of BVH-BVH collision detection by @lmontaut
+        Created 207 days ago, updated 4 days ago, no status
+        Attributed to jorisv
+
+    #879 Fix hfield transform by @conlain-k
+        Created 137 days ago, updated 51 days ago, no status
+        Reviewed, no news
+
+    #886 Replace undefined pointer arithmetic in octree b1/b2 with a node handle by @rjoomen
+        Created 103 days ago, updated 20 days ago, no status
+        Reviewed, no news
+
+    #919 Add DistanceRequest::distance_upper_bound for mesh-shape distance by @jf—
+        Created 25 days ago, updated 1 days ago, no status
+        Accepted, waiting for merge (issue with Github CI stopped randomly)
+
+    #925 Benchmark refactoring by @jorisv
+        Created 24 days ago, updated 4 days ago, no status
+        Waiting for jrl-cmake-modules v2
+
+    #931 Update pixi lockfile by @update-pixi-lockfile[bot]
+        Created 5 days ago, updated 4 days ago, no status
+        merged after #919
+
+STACK-OF-TASKS/EIGENPY
+
+    #678 Update pixi lockfile by @update-pixi-lockfile[bot]
+        Created 5 days ago, updated 5 days ago, no status
+
+    #679 build(deps): bump prefix-dev/setup-pixi from 0.11.2 to 0.11.3 by @dependabot[bot]
+        Created 5 days ago, updated 4 days ago, no status
+
+    #680 build(deps): bump cachix/install-nix-action from 31 to 32 by @dependabot[bot]
+        Created 5 days ago, updated 4 days ago, no status
+
+    #681 Add Mergify merge queue config by @j-matheron
+        Created 3 days ago, updated 3 days ago, no status
+        Issue wth rules rebase/uptodate - problems with configuration - seems overkill (merge queue) ?
+        Our need is auto rebase only
+        On SOFA side, noticed also lots of issues with GH CI. Testing other alternatives (authentication).
+
+    #682 Remove find_package version constraint by @jorisv
+        Created 2 days ago, updated 2 days ago, no status
+        Waiting for MinVersion in jrl v2 before
+
+STACK-OF-TASKS/PINOCCHIO
+
+    #2421 Passivity-based RNEA Algorithms by @Cfather
+        Created 810 days ago, updated 460 days ago, status to review
+
+    #2891 Topic/aba second order derivatives by @shubhamsingh91
+        Created 202 days ago, updated 8 days ago, no status
+        Review applied. Joris to check later this month
+
+    #2923 Port towards jrl-v2 by @j-matheron
+        Created 150 days ago, updated 68 days ago, no status
+        Waiting Coal merge before
+
+    #2956 Adding an ellipsoid constraint to the constraint collection by @Ipuch
+        Created 73 days ago, updated 1 days ago, no status
+        OK by Yann. Can be merged
+
+    #2985 feat: mimicable spline joint by @Ipuch
+        Created 9 days ago, updated 3 days ago, no status
+        Need to apply the review first
+
+    #2988 Update pixi lockfile by @update-pixi-lockfile[bot]
+        Created 6 days ago, updated 5 days ago, no status
+        Can be merged
+
+    #2993 build(deps): bump cachix/cachix-action from 17 to 18 by @dependabot[bot]
+        Created 6 hours ago, updated 6 hours ago, no status
+        CI ROS not reliable, Crash randomly (several weeks)
+        Restarted, can be merged
+
+SIMPLE-ROBOTICS/PROXSUITE
+
+    #507 build(deps): bump prefix-dev/setup-pixi from 0.11.2 to 0.11.3 by @dependabot[bot]
+        Created 5 days ago, updated 3 days ago, no status
+        Paused for mergify
+
+    #508 build(deps): bump cachix/install-nix-action from 31 to 32 by @dependabot[bot]
+        Created 5 days ago, updated 3 days ago, no status
+        Paused for mergify
+
+    #510 Remove find_package version constraint by @jorisv
+        Created 2 days ago, updated 2 days ago, no status
+        waiting for MinVersion to be merged
+
+SIMPLE-ROBOTICS/NANOEIGENPY
+
+    #40 Refactor CMake with JRL CMake Modules v2 (v2) by @ahoarau
+        Created 335 days ago, updated 1 days ago, no status
+        Joris to apply the review ?
+        Remove version in find_nanobind (ABI, hard to debug)
+
+    #74 build(deps): bump cachix/install-nix-action from 31 to 32 by @dependabot[bot]
+        Created 6 days ago, updated 3 days ago, no status
+        Paused for mergify
+
+    #76 Update pixi lockfile by @update-pixi-lockfile[bot]
+        Created 5 days ago, updated 3 days ago, no status
+        Paused for mergify
+
+SIMPLE-ROBOTICS/LOIK
+
+    #56 Update pixi lockfile by @update-pixi-lockfile[bot]
+        Created 5 days ago, updated 5 days ago, no status
+        Minor
+
+PR merged within the week
+COAL-LIBRARY/COAL
+
+    #920 Add per-thread leaf and box test counters for mesh-shape traversal by @jf—
+        Created 25 days ago, merged 6 days ago
+
+    #930 build(deps): bump prefix-dev/setup-pixi from 0.11.2 to 0.11.3 by @dependabot[bot]
+        Created 5 days ago, merged 4 days ago
+
+    #929 build(deps): bump cachix/install-nix-action from 31 to 32 by @dependabot[bot]
+        Created 5 days ago, merged 4 days ago
+
+    #921 Add an optional bounding-volume test on leaf pairs by @jf—
+        Created 25 days ago, merged 2 days ago
+
+STACK-OF-TASKS/PINOCCHIO
+
+    #2986 build(deps): bump cachix/install-nix-action from 31 to 32 by @dependabot[bot]
+        Created 7 days ago, merged 6 days ago
+
+    #2989 Fix link to Kamino simulator in README by @Ipuch
+        Created 3 days ago, merged 3 days ago
+
+SIMPLE-ROBOTICS/ALIGATOR
+
+    #425 Update pixi lockfile by @update-pixi-lockfile[bot]
+        Created 5 days ago, merged 4 days ago
+
+SIMPLE-ROBOTICS/PROXSUITE
+
+    #509 Give each CI job a unique name and add Mergify config by @j-matheron
+        Created 3 days ago, merged 3 days ago
+
+SIMPLE-ROBOTICS/NANOEIGENPY
+
+    #75 build(deps): bump prefix-dev/setup-pixi from 0.11.2 to 0.11.3 by @dependabot[bot]
+        Created 6 days ago, merged 5 days ago
+
+    #77 Add Mergify merge queue config by @j-matheron
+        Created 3 days ago, merged 3 days ago
 
 
 ## 2026-11-30
