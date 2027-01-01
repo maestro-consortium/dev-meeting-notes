@@ -1,6 +1,204 @@
 # MAESTRO COREDEVS MEETING - Notes
 
 
+
+## 2026-12-14
+
+### News
+
+ - [name=John Doe] ...
+
+### Technical discussions
+
+ - [name=Joris] Mergify & bot
+     - Policy requests that PR have to be rebased
+     - PoC made by Jeanne but new rules when PR is created by a bot (has to be a real user)
+     - We have to have a real-user account, although not belonging to anyone ([hrp2-14](https://github.com/hrp2-14))
+     - Log it throught the Mergify dashboard
+     - Make sure it announces itself as a robot and who manages it
+     - Guilhem will work on it
+
+
+
+
+#### stack-of-tasks/pinocchio
+
+ - Items to discuss:
+   - [#2995 Make PINOCCHIO_MODEL_DIR a cache variable so unit tests can run on a cross-compilation target](https://github.com/stack-of-tasks/pinocchio/issues/2995) by @muhsin9999
+       - Cross build using Pinocchio raising an issue. Triggering the tests `PINOCCHIO_MODEL_DIR` seems to be hard-coded. Suggestion: cashed variable
+       - Should be checked if there is no other way to set this variable, but sounds fair
+   - [#2994 [Bug]: Broadphase collision callback drops the GJK warm start (`cached_gjk_guess` written to a temporary copy)](https://github.com/stack-of-tasks/pinocchio/issues/2994) by @Mathieu-Geisert
+       - See associated PR
+
+
+### PR to review
+
+#### COAL-LIBRARY/COAL
+
+- [#794 Refactor CMake with JRL CMake Modules v2](https://github.com/coal-library/coal/pull/794) by @ahoarau
+   - Created 367 days ago, updated 33 days ago, no status
+   - Nothing new
+- [#822 Add GEOM_CUSTOM node type for user-defined shapes](https://github.com/coal-library/coal/pull/822) by @rjoomen
+   - Created 265 days ago, updated 5 days ago, no status
+   - Author did not reply
+- [#858 Improve the performances of BVH-BVH collision detection](https://github.com/coal-library/coal/pull/858) by @lmontaut
+   - Created 214 days ago, updated 11 days ago, no status
+   - Nothing new (lack of time)
+- [#879 Fix hfield transform](https://github.com/coal-library/coal/pull/879) by @conlain-k
+   - Created 144 days ago, updated 58 days ago, no status
+   - Contributor not replying
+- [#886 Replace undefined pointer arithmetic in octree b1/b2 with a node handle](https://github.com/coal-library/coal/pull/886) by @rjoomen
+   - Created 110 days ago, updated 27 days ago, no status
+   - Contributor not replying (not taking over)
+- [#925 Benchmark refactoring](https://github.com/coal-library/coal/pull/925) by @jorisv
+   - Created 31 days ago, updated 11 days ago, no status
+   - Awaiting JRLv2
+- [#931 Update pixi lockfile](https://github.com/coal-library/coal/pull/931) by @update-pixi-lockfile[bot]
+   - Created 12 days ago, updated 6 days ago, no status
+   - Wait mergify setup
+
+
+#### STACK-OF-TASKS/EIGENPY
+
+
+- [#678 Update pixi lockfile](https://github.com/stack-of-tasks/eigenpy/pull/678) by @update-pixi-lockfile[bot]
+   - Created 12 days ago, updated 12 days ago, no status
+   - Wait mergify setup
+- [#679 build(deps): bump prefix-dev/setup-pixi from 0.11.2 to 0.11.3](https://github.com/stack-of-tasks/eigenpy/pull/679) by @dependabot[bot]
+   - Created 12 days ago, updated 11 days ago, no status
+   - Wait mergify setup
+- [#680 build(deps): bump cachix/install-nix-action from 31 to 32](https://github.com/stack-of-tasks/eigenpy/pull/680) by @dependabot[bot]
+   - Created 12 days ago, updated 11 days ago, no status
+   - Wait mergify setup
+- [#681 Add Mergify merge queue config](https://github.com/stack-of-tasks/eigenpy/pull/681) by @j-matheron
+   - Created 10 days ago, updated 10 days ago, no status
+   - Wait mergify setup
+   - To be merged by Jeanne
+- [#682 Remove find_package version constraint](https://github.com/stack-of-tasks/eigenpy/pull/682) by @jorisv
+   - Created 9 days ago, updated 9 days ago, no status
+   - Blocked for a JRL-v2 patch
+   - PR open to handle minimum version pending
+
+#### STACK-OF-TASKS/PINOCCHIO
+
+
+- [#2421 Passivity-based RNEA Algorithms](https://github.com/stack-of-tasks/pinocchio/pull/2421) by @Cfather
+   - Created 817 days ago, updated 467 days ago, status to review
+- [#2891 Topic/aba second order derivatives](https://github.com/stack-of-tasks/pinocchio/pull/2891) by @shubhamsingh91
+   - Created 209 days ago, updated 15 days ago, no status
+   - Review applied, Joris will take a look when available
+- [#2923 Port towards jrl-v2](https://github.com/stack-of-tasks/pinocchio/pull/2923) by @j-matheron
+   - Created 157 days ago, updated 75 days ago, no status
+   - Standby waiting for nanoeigenpy and coal
+- [#2985 feat: mimicable spline joint](https://github.com/stack-of-tasks/pinocchio/pull/2985) by @Ipuch
+   - Created 16 days ago, updated 2 days ago, no status
+   - Review done, after discussion, final review to be applied
+- [#2988 Update pixi lockfile](https://github.com/stack-of-tasks/pinocchio/pull/2988) by @update-pixi-lockfile[bot]
+   - Created 13 days ago, updated 5 days ago, no status
+   - Wait mergify setup
+- [#2998 fix(nix): share Boost.Serialization in full builds](https://github.com/stack-of-tasks/pinocchio/pull/2998) by @benjiiDELPECH
+   - Created 3 days ago, updated 2 days ago, no status
+   - Test on MacOS failing when de-activating default nix package configuration (Python bindings built subsequently), leading to duplicated boost files
+   - This PR will be closed since the problem has to be fixed in nix-package
+   - Process for contributors: firstly open discussions, being assigned on it (flag ready) the open a PR
+- [#2999 Keep the GJK warm start in the broadphase collision callback](https://github.com/stack-of-tasks/pinocchio/pull/2999) by @Mathieu-Geisert
+   - Created 2 days ago, updated 2 days ago, no status
+   - User opened 4 issues
+   - Should improve performances with this default warm start
+- [#3000 Robustify Lie Group series and closed form](https://github.com/stack-of-tasks/pinocchio/pull/3000) by @ymontmarin
+   - Created 2 days ago, updated 20 hours ago, no status
+   - Based on the auto-diff in Lie group project by Yann
+   - Find the proper cut for Taylor expansion, fix closed form evaluation, log SO3 rewritten
+   - This was required to be used along with CASADI, plus some performance gains
+   - Also solves two issues in Pinocchio
+   - Added unit test (AI-generated)
+   - Jeanne and Joris will review it
+- [#3001 mjcf: add collision pairs from contype/conaffinity](https://github.com/stack-of-tasks/pinocchio/pull/3001) by @karimlaiti
+   - Created 1 days ago, updated 1 days ago, no status
+   - This PR is linked to a ready issue
+   - To be reviewed
+- [#3002 Make PINOCCHIO_MODEL_DIR a CMake CACHE PATH variable](https://github.com/stack-of-tasks/pinocchio/pull/3002) by @muhsin9999
+   - Created 20 hours ago, updated 20 hours ago, no status
+   - Ready, see discussion above
+
+
+#### SIMPLE-ROBOTICS/PROXSUITE
+
+
+- [#507 build(deps): bump prefix-dev/setup-pixi from 0.11.2 to 0.11.3](https://github.com/Simple-Robotics/proxsuite/pull/507) by @dependabot[bot]
+   - Created 12 days ago, updated 5 days ago, no status
+   - Wait mergify setup
+- [#510  Remove find_package version constraint](https://github.com/Simple-Robotics/proxsuite/pull/510) by @jorisv
+   - Created 9 days ago, updated 9 days ago, no status
+   - JRL-cmake-module PR to be merged first (then a release possibly required)
+- [#514 Fix dense PrimalLDLT elimination and dual back-substitution](https://github.com/Simple-Robotics/proxsuite/pull/514) by @TANG617
+   - Created 5 days ago, updated 5 days ago, no status
+   - Bug identified by an external user
+   - A review led to the identification of other weaknesses, but this will be addressed in a later PR
+- [#515 Fix dense primal-infeasibility lower-bound signs](https://github.com/Simple-Robotics/proxsuite/pull/515) by @TANG617
+   - Created 5 days ago, updated 5 days ago, no status
+   - A similar change could be applied in another code location
+   - Once this is done, it would be ready
+
+
+#### SIMPLE-ROBOTICS/NANOEIGENPY
+
+
+- [#40 Refactor CMake with JRL CMake Modules v2 (v2)](https://github.com/Simple-Robotics/nanoeigenpy/pull/40) by @ahoarau
+   - Created 342 days ago, updated 8 days ago, no status
+   - Guilhem is on it
+- [#74 build(deps): bump cachix/install-nix-action from 31 to 32](https://github.com/Simple-Robotics/nanoeigenpy/pull/74) by @dependabot[bot]
+   - Created 13 days ago, updated 10 days ago, no status
+   - Wait mergify setup
+- [#76 Update pixi lockfile](https://github.com/Simple-Robotics/nanoeigenpy/pull/76) by @update-pixi-lockfile[bot]
+   - Created 12 days ago, updated 10 days ago, no status
+   - Wait mergify setup
+
+
+### PR merged within the week
+
+#### COAL-LIBRARY/COAL
+
+- [#919 Add DistanceRequest::distance_upper_bound for mesh-shape distance](https://github.com/coal-library/coal/pull/919) by @jf---
+   - Created 32 days ago, merged 6 days ago
+   - Exit before distance evaluation when BVH are too far from another
+
+#### STACK-OF-TASKS/PINOCCHIO
+
+
+- [#2993 build(deps): bump cachix/cachix-action from 17 to 18](https://github.com/stack-of-tasks/pinocchio/pull/2993) by @dependabot[bot]
+   - Created 7 days ago, merged 6 days ago
+- [#2956 Adding an ellipsoid constraint to the constraint collection](https://github.com/stack-of-tasks/pinocchio/pull/2956) by @Ipuch
+   - Created 80 days ago, merged 5 days ago
+- [#2996 Compute LOCAL ABA joint accelerations without relying on cached world placements](https://github.com/stack-of-tasks/pinocchio/pull/2996) by @tandede
+   - Created 3 days ago, merged 3 days ago
+   - PR further to issue raised by @Mathieu-Geisert
+   - OMI could be used even if not properly initialized
+   - Work on documenting, reviewing ABA by Jeanne and Joris (incoming PRs)
+- [#2997 Fix compilation with a joint collection without mimic joint](https://github.com/stack-of-tasks/pinocchio/pull/2997) by @j-matheron
+   - Created 3 days ago, merged 2 days ago
+   - PR further to issue raised by @Mathieu-Geisert
+   - Custom joint collection without mimic joint: compilation failed due to boostvariant
+
+
+#### SIMPLE-ROBOTICS/PROXSUITE
+
+
+- [#512 Use specific rule for dependabot with update_bot_account option](https://github.com/Simple-Robotics/proxsuite/pull/512) by @j-matheron
+   - Created 6 days ago, merged 6 days ago
+- [#513 Add in place cheks to be compliant to devel branch protection](https://github.com/Simple-Robotics/proxsuite/pull/513) by @j-matheron
+   - Created 6 days ago, merged 6 days ago
+- [#508 build(deps): bump cachix/install-nix-action from 31 to 32](https://github.com/Simple-Robotics/proxsuite/pull/508) by @dependabot[bot]
+   - Created 12 days ago, merged 5 days ago
+
+#### SIMPLE-ROBOTICS/LOIK
+
+- [#56 Update pixi lockfile](https://github.com/Simple-Robotics/LoIK/pull/56) by @update-pixi-lockfile[bot]
+   - Created 12 days ago, merged 6 days ago
+
+## 2026-12-07
+
+
 ### News
 
  - [name=Joris] Discussion following the visit of Grenoble SED / engineer on Siconos project. Simulation on GPU, GJK optimisation, ....
